@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- State 1 & 2: Gift Box & Name Input -->
+    <div id="step1" class="step active">
+        <div class="gift-box" id="giftBox" style="width: auto; height: auto;">
+            <img src="https://gifsec.com/wp-content/uploads/2022/09/kitten-box-gif-4.gif" alt="Gift Box with Kitten"
+                style="width: 250px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <div class="click-text" style="bottom: -40px; text-shadow: 0 2px 10px #000;">Tap the gift! 🎁</div>
+        </div>
+
+        <div class="name-input-container d-none" id="nameInputContainer">
+            <h2>Who is this lovely gift for?</h2>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <input type="text" id="nameInput" placeholder="Enter your name..." />
+                <button id="nameSubmit">Open ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- State 3: Happy Birthday Wish -->
+    <div id="step2" class="step hidden">
+        <img src="https://usagif.com/wp-content/uploads/gify/hello-kitty-usagif-animation-33.gif" alt="Hello Kitty"
+            style="width: 150px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+        <h1 class="script-font">Happy birthday! <span id="displayName" style="color: #fff;"></span></h1>
+        <p class="subtitle">Happy birthday gorgeous, today is all about celebrating you!</p>
+        <button id="continueBtn" class="glass-btn">Click here to continue the celebration 🥂</button>
+    </div>
+
+    <!-- State 4: Emojis to click -->
+    <div id="step3" class="step hidden">
+        <img src="https://media1.tenor.com/images/27ad7522e1cd897939fcde0570262e16/tenor.gif?itemid=16728925"
+            alt="Celebrate"
+            style="width: 160px; margin-bottom: 20px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
+        <h2 style="font-weight: 300; font-size: 2rem; margin-bottom: 2rem;">Pop the celebration vibes! 👇</h2>
+        <div class="emoji-container" id="emojiContainer">
+            <!-- Render emojis dynamically -->
+        </div>
+    </div>
+
+    <!-- State 5: Typing text & Button -->
+    <div id="step4" class="step hidden text-left">
+        <div id="typingText" class="typing-container"></div>
+        <button id="showPhotosBtn" class="glass-btn d-none" style="margin-top: 20px;">Click here to continue 📸</button>
+    </div>
+
+    <!-- State 6: Photos Slider -->
+    <div id="step5" class="step hidden text-center"
+        style="align-items: center; justify-content: flex-start; padding-top: 60px;">
+        <h2 class="script-font glow-text">Celebrate! 🍾</h2>
+
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <!-- Group 1 -->
+                <img src="1.jpeg" alt="Memory 1" class="marquee-img">
+                <img src="2.jpeg" alt="Memory 2" class="marquee-img">
+                <img src="3.jpeg" alt="Memory 3" class="marquee-img">
+                <img src="4.jpeg" alt="Memory 4" class="marquee-img">
+                <img src="5.jpeg" alt="Memory 5" class="marquee-img">
+                <!-- Group 2 for seamless loop -->
+                <img src="1.jpeg" alt="Memory 1" class="marquee-img">
+                <img src="2.jpeg" alt="Memory 2" class="marquee-img">
+                <img src="3.jpeg" alt="Memory 3" class="marquee-img">
+                <img src="4.jpeg" alt="Memory 4" class="marquee-img">
+                <img src="5.jpeg" alt="Memory 5" class="marquee-img">
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; justify-content: center;">
+            <img src="https://www.gifcen.com/wp-content/uploads/2023/06/mickey-mouse-gif-3.gif" alt="Milk and Mocha"
+                style="width: 250px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
+        </div>
+
+        <p style="margin-top: 30px; font-weight: 300; font-size: 1.2rem; opacity: 0.8; text-align: center;">Made with ❤️
+            specially for you.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
